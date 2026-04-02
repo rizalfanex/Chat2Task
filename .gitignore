@@ -1,0 +1,38 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment
+.env
+
+# Database
+*.db
+*.db-shm
+*.db-wal
+data/
+
+# Google Calendar credentials
+credentials.json
+token.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Tasks — Chat2Task{% endblock %}
+{% block content %}
+
+<h2 style="margin-bottom:1rem;">📋 All Tasks</h2>
+
+<div class="filters">
+    <button class="filter-btn {% if not status_filter %}active{% endif %}"
+            onclick="location.href='/dashboard/tasks'">All</button>
+    <button class="filter-btn {% if status_filter=='pending_approval' %}active{% endif %}"
+            onclick="location.href='/dashboard/tasks?status=pending_approval'">Pending</button>
+    <button class="filter-btn {% if status_filter=='approved' %}active{% endif %}"
+            onclick="location.href='/dashboard/tasks?status=approved'">Approved</button>
+    <button class="filter-btn {% if status_filter=='completed' %}active{% endif %}"
+            onclick="location.href='/dashboard/tasks?status=completed'">Completed</button>
+    <button class="filter-btn {% if status_filter=='cancelled' %}active{% endif %}"
+            onclick="location.href='/dashboard/tasks?status=cancelled'">Cancelled</button>
+</div>
+
+{% if tasks %}
+<ul class="task-list">
+    {% for task in tasks %}
+    <li class="task-item">
+        <span class="task-type">
+            {% if task.action_type == 'reminder' %}⏰
+            {% elif task.action_type == 'recurring_reminder' %}🔁
+            {% elif task.action_type == 'summary' %}📝
+            {% elif task.action_type == 'draft' %}✉️
+            {% else %}•{% endif %}
+        </span>
+        <div class="task-body">
+            <div class="task-title">#{{ task.id }} — {{ task.title }}</div>
+            <div class="task-meta">
+                {{ task.action_type }}
+                {% if task.due_date %} · 📅 {{ task.due_date }}{% if task.due_time %} {{ task.due_time }}{% endif %}{% endif %}
+                {% if task.recurrence_pattern %} · 🔁 {{ task.recurrence_pattern }}{% endif %}
+                {% if task.target_channel %} · 📨 {{ task.target_channel }}{% endif %}
+                · {{ task.created_at.strftime('%b %d %H:%M') }}
+            </div>
+            {% if task.description %}
+            <div class="task-meta" style="margin-top:0.25rem;">{{ task.description[:120] }}</div>
+            {% endif %}
+        </div>
+        <span class="task-status status-{{ task.status }}">{{ task.status }}</span>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<div class="empty-state">
+    <div class="icon">📭</div>
+    <p>No tasks found{% if status_filter %} with status "{{ status_filter }}"{% endif %}.</p>
+</div>
+{% endif %}
+
+{% endblock %}

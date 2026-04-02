@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Chat2Task{% endblock %}
+{% block content %}
+
+<h2 style="margin-bottom:1rem;">📊 Dashboard</h2>
+
+<div class="stats">
+    <div class="stat-card">
+        <div class="number" style="color:var(--warning);">{{ stats.pending }}</div>
+        <div class="label">Pending</div>
+    </div>
+    <div class="stat-card">
+        <div class="number" style="color:var(--primary);">{{ stats.approved }}</div>
+        <div class="label">Approved</div>
+    </div>
+    <div class="stat-card">
+        <div class="number" style="color:var(--success);">{{ stats.completed }}</div>
+        <div class="label">Completed</div>
+    </div>
+    <div class="stat-card">
+        <div class="number">{{ stats.total }}</div>
+        <div class="label">Total</div>
+    </div>
+</div>
+
+<h3 style="margin-bottom:0.75rem;">🕐 Recent Tasks</h3>
+
+{% if tasks %}
+<ul class="task-list">
+    {% for task in tasks %}
+    <li class="task-item">
+        <span class="task-type">
+            {% if task.action_type == 'reminder' %}⏰
+            {% elif task.action_type == 'recurring_reminder' %}🔁
+            {% elif task.action_type == 'summary' %}📝
+            {% elif task.action_type == 'draft' %}✉️
+            {% else %}•{% endif %}
+        </span>
+        <div class="task-body">
+            <div class="task-title">#{{ task.id }} — {{ task.title }}</div>
+            <div class="task-meta">
+                {{ task.action_type }}
+                {% if task.due_date %} · 📅 {{ task.due_date }}{% if task.due_time %} {{ task.due_time }}{% endif %}{% endif %}
+                · {{ task.created_at.strftime('%b %d %H:%M') }}
+            </div>
+        </div>
+        <span class="task-status status-{{ task.status }}">{{ task.status }}</span>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<div class="empty-state">
+    <div class="icon">📭</div>
+    <p>No tasks yet. Send a message to the Telegram bot to get started!</p>
+</div>
+{% endif %}
+
+{% endblock %}
